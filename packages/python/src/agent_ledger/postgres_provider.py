@@ -22,7 +22,10 @@ class PostgresFencedProvider:
             db.execute('SELECT pg_advisory_xact_lock(hashtextextended(%s, 1))', (scope,))
             row = db.execute('SELECT token FROM al_fences WHERE scope=%s', (scope,)).fetchone()
             floor = row[0] if row else 0
-            return db.execute('INSERT INTO al_allocations VALUES (%s,%s) ON CONFLICT(scope) DO UPDATE SET token=GREATEST(al_allocations.token+1,excluded.token) RETURNING token', (scope,floor+1)).fetchone()[0]
+            allocation = db.execute('INSERT INTO al_allocations VALUES (%s,%s) ON CONFLICT(scope) DO UPDATE SET token=GREATEST(al_allocations.token+1,excluded.token) RETURNING token', (scope,floor+1)).fetchone()
+            if allocation is None:
+                raise RuntimeError('fence allocation returned no token')
+            return allocation[0]
 
     def apply(self, *, op: str, token: int, destination: str, request: dict[str, Any]) -> Any:
         if destination != self.destination or set(request) != {'key', 'value'} or not isinstance(request['key'], str) or type(token) is not int or token <= 0:

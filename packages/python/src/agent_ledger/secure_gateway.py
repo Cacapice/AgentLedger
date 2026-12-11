@@ -186,8 +186,10 @@ class SecureGateway:
                 # Destination must also be enforced by the trusted tool implementation.
                 if self.strict and body.get('provenance') != 'untrusted':
                     raise ValueError('agent input must be marked untrusted')
-                if self.information_policy is not None and not self.information_policy.check(body.get('destination'), request):
-                    raise ValueError('information flow denied')
+                if self.information_policy is not None:
+                    destination = body.get('destination')
+                    if not isinstance(destination, str) or not self.information_policy.check(destination, request):
+                        raise ValueError('information flow denied')
                 cost = self.costs[tool](json.loads(canonicalize_bytes(request))) if tool in self.costs else 1
                 if type(cost) is not int or not 0 <= cost <= self.max_cost:
                     raise ValueError('invalid cost')
@@ -210,7 +212,7 @@ class SecureGateway:
                         raise ValueError('invalid approval')
                     db.execute('INSERT INTO secure_used VALUES (?)', (digest([grant['issuer'], grant['nonce']]),))
                 try:
-                    shadow = self.shadow(principal, tool, json.loads(canonicalize_bytes(request))) if self.shadow else None
+                    shadow: bool | str | None = self.shadow(principal, tool, json.loads(canonicalize_bytes(request))) if self.shadow else None
                 except Exception:
                     shadow = 'ERROR'
                 db.execute('INSERT INTO secure_ops VALUES (?,?)', (op, 'UNKNOWN'))

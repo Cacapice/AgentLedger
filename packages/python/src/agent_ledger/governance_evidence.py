@@ -9,7 +9,7 @@ from .manifest import merkle_root, merkle_proof, verify_merkle_proof
 def export_evidence(gateway: SecureGateway, signing_key: Any) -> dict[str, Any]:
     with gateway.db() as db:
         rows = db.execute('SELECT body,hash FROM secure_events ORDER BY seq').fetchall()
-    body = {'schema': 'agentledger.gateway.evidence.v1', 'events': [
+    body: dict[str, Any] = {'schema': 'agentledger.gateway.evidence.v1', 'events': [
         {'body': json.loads(raw), 'hash': h} for raw, h in rows]}
     body['root'] = merkle_root(body['events'])
     return {'body': body, 'signature': signing_key.sign(canonicalize_bytes(body)).hex()}
