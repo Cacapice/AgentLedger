@@ -216,3 +216,40 @@ The runtime now includes a forward-compatible evidence/control plane: portable o
 
 ### External standards interoperability (October 2026)
 See [external standards and competitive readiness](docs/EXTERNAL_STANDARDS_AND_COMPETITIVENESS.md). APE is a vendor-defined schema, **not** an externally ratified standard. New W3C traceparent validation and privacy-preserving OpenTelemetry attribute mapping are available in `agent_ledger.standards_bridge`; certification and full interoperability are not claimed.
+
+### Experimental neuralese gateway
+
+See [Neuralese adapter](docs/neuralese-adapter.md) for representation-independent functional auditing in Python.
+
+### Trusted gateway guardrails (experimental)
+
+The Python `Guardrails` and `ToolRule` APIs add default-deny admission, exact-request single-use approvals, durable budgets, rate limits and emergency stop to the Neuralese adapter. See [guardrail deployment and limitations](docs/guardrails.md).
+
+## Secure gateway prototype
+
+See [secure gateway](docs/secure-gateway.md) for signed admission, delegation and durable evidence, and deployment limitations.
+
+### Gateway hardening increment
+
+See [gateway hardening and acceptance gates](docs/gateway-hardening.md).
+
+See [governance hardening increment](docs/governance-completion.md) for signed gateway evidence, counterfactual replay and remaining release gates.
+
+### Consolidated signed gateway
+
+See [consolidated gateway](docs/consolidated-gateway.md) for atomic resource reservations, strict admission, bounded TLS transport and Merkle checkpoints.
+
+### Governed provider reference
+
+See [governed provider execution](docs/governed-provider.md) for provider-bound execution, fencing and receipt-based recovery.
+
+Production boundary extension: see [deployment and limitations](docs/production-boundary.md).
+
+See [assurance upgrade](docs/assurance-upgrade.md) for the incremental security changes and limitations.
+
+See [Assured key/value profile](docs/assured-profile.md) for the restricted content-addressed execution profile and its assurance limits.
+
+## Assured execution candidate
+See [qualification and limitations](assurance/README.md). Production qualification is withheld.
+
+See [portfolio integration candidate](docs/portfolio-integration.md) for the observation interchange and qualification boundary.

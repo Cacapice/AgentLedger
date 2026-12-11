@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { AuditClient, DurableRunStore, EffectLedger, buildRunManifest, compareReplay } from "@agent-ledger/sdk";
+import { executeSecureGateway, AuditClient, DurableRunStore, EffectLedger, buildRunManifest, compareReplay } from "@agent-ledger/sdk";
 
 const baseUrl = process.env.AGENT_LEDGER_URL;
 const apiKey = process.env.AGENT_LEDGER_API_KEY;
@@ -41,6 +41,12 @@ async function verifyFile(path: string) {
 }
 
 const server = new McpServer({name:"agent-ledger",version:"0.3.0"});
+server.tool("secure_execute", "Forward a signed execution envelope to the trusted gateway", {envelope:z.unknown(), approval:z.unknown().optional(), delegation:z.unknown().optional()}, async args=>{
+  const url=process.env.AGENT_LEDGER_SECURE_GATEWAY_URL;
+  if (!url) return {content:[{type:"text",text:"Secure gateway not configured"}],isError:true};
+  try { const result=await executeSecureGateway(url,args.envelope,args.approval,args.delegation); return {content:[{type:"text",text:JSON.stringify(result)}]}; }
+  catch { return {content:[{type:"text",text:"Denied or outcome unknown; reconcile before retry"}],isError:true}; }
+});
 server.tool("audit_record","Record a consequential agent action in the hosted Agent Ledger",{
   agent_id:z.string(),action_type:z.string(),tool_name:z.string(),execution_status:z.enum(["SUCCESS","FAILED","BLOCKED_BY_POLICY","CANCELLED"]),input_parameters:z.record(z.unknown()).optional(),output_summary:z.record(z.unknown()).optional(),trace_id:z.string().optional(),session_id:z.string().optional()
 },async args=>{

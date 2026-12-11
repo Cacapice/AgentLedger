@@ -1,0 +1,59 @@
+{
+  "record": {
+    "body": {
+      "schema": "agentledger.portfolio.v1",
+      "source": "AgentLedger",
+      "revision": "candidate-local",
+      "domain": "representation-invariance",
+      "claim": "Finite synthetic decoder agreement",
+      "evidence": [
+        {
+          "name": "experiment-result.json",
+          "sha256": "6bb7dd19f065359f0e9b4d7d3a4a2c93aacfb4e31e0a4a13ad2010a64ecd54da"
+        }
+      ],
+      "limitations": [
+        "synthetic codecs, not learned latent protocol",
+        "uniform finite input distribution",
+        "no timing or network leakage measurement",
+        "policy evaluator only"
+      ],
+      "status": "observed"
+    },
+    "sha256": "8b4230e089aa23a17284a5e9801792e1dc20b175fb9cd201f534f9fa4f25926b"
+  },
+  "qualification_input": {
+    "schema": "agentledger.qualification-input.v1",
+    "observations": [
+      {
+        "schema": "agentledger.portfolio.v1",
+        "source": "AgentLedger",
+        "revision": "candidate-local",
+        "domain": "representation-invariance",
+        "claim": "Finite synthetic decoder agreement",
+        "evidence": [
+          {
+            "name": "experiment-result.json",
+            "sha256": "6bb7dd19f065359f0e9b4d7d3a4a2c93aacfb4e31e0a4a13ad2010a64ecd54da"
+          }
+        ],
+        "limitations": [
+          "synthetic codecs, not learned latent protocol",
+          "uniform finite input distribution",
+          "no timing or network leakage measurement",
+          "policy evaluator only"
+        ],
+        "status": "observed"
+      }
+    ],
+    "missing_domains": [
+      "construct-validity",
+      "inferential-fidelity",
+      "measurement-stewardship",
+      "operational-assurance",
+      "uncertainty"
+    ],
+    "qualification": "unqualified",
+    "publication_authorized": false
+  }
+}

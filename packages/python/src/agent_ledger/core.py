@@ -273,6 +273,8 @@ def audit_tool(agent_id: str, tool_name: Optional[str] = None, action_type: str 
         if inspect.iscoroutinefunction(func):
             @functools.wraps(func)
             async def async_wrapper(*args, **kwargs):
+                from .production_boundary import require_legacy_allowed
+                require_legacy_allowed()
                 meta = split(kwargs)
                 inputs = params(args, kwargs)
                 log = logger or AuditLogger.from_env()
@@ -294,6 +296,8 @@ def audit_tool(agent_id: str, tool_name: Optional[str] = None, action_type: str 
 
         @functools.wraps(func)
         def wrapper(*args, **kwargs):
+            from .production_boundary import require_legacy_allowed
+            require_legacy_allowed()
             meta = split(kwargs)
             inputs = params(args, kwargs)
             log = logger or AuditLogger.from_env()

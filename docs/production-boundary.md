@@ -1,0 +1,11 @@
+# Production boundary extension
+
+This release adds opt-in legacy execution rejection (`AGENTLEDGER_GOVERNED_ONLY=1`) for Python audit decorators, NeuraleseAdapter, Guardrails and non-governed SecureGateway. This is a compatibility switch, not a sandbox: an agent can alter its own environment or call other libraries. Keep provider credentials, databases, approval keys and trusted callbacks outside the agent process. The restricted pod and network policies are templates, not tested deployment certification. Configure a CNI, trusted gateway namespace, TLS, and separate provider network controls.
+
+`PostgresFencedProvider` implements atomic resource mutation, stale-token rejection and receipt persistence in PostgreSQL. The integration workflow exercises two independent connections. The gateway still allocates tokens in SQLite; use a single durable admission authority. Multiple independent gateway databases or restoring an old database can cause token collisions or rejection; multi-host admission is not certified.
+
+`ReceiptProvider` connects trusted submit and read-only lookup functions. The remote service must enforce the token, destination and idempotency key and return an authoritative receipt containing op, binding, state and result. No automatic retries. Missing or noncommitted receipts remain UNKNOWN. This is not a concrete Stripe, messaging or cloud integration and cannot manufacture remote guarantees. Existing provider-specific read-only reconcilers remain available separately.
+
+`DestinationPolicy` uses exact field allowlists and operator-supplied classification; attach via `information_policy` to SecureGateway. Classify nested values and enforce output policy in the trusted provider as appropriate. This does not provide universal DLP, DNS/redirect protection or authenticated source provenance. Existing signed approvals bind the entire execution envelope; all agent input remains untrusted. Human approval deception remains possible.
+
+Validation: local Python 63 passed, 4 skipped (including new PostgreSQL test); TypeScript compiler and five Node tests passed. MCP dependencies unavailable in offline npm cache. Kubernetes, PostgreSQL and external providers not exercised locally. No claim of complete mediation, production certification or competitor superiority.

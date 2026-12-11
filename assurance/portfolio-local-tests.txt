@@ -1,0 +1,2 @@
+83 passed, 5 skipped (Python regression suite)
+Qualification gate fixtures: 3 passed (synthetic XML)

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "cases": 768,
+  "malformed_rejected": 768,
+  "decision_leakage_bits": 0.03687450625387196,
+  "commitment_leakage_bits": 8.0,
+  "limitations": [
+    "synthetic codecs, not learned latent protocol",
+    "uniform finite input distribution",
+    "no timing or network leakage measurement",
+    "policy evaluator only"
+  ]
+}
