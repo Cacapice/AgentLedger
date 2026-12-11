@@ -39,3 +39,9 @@ from .slo import scorecard, grouped_scorecards
 
 # Explicit public API for re-export-aware static analysis.
 __all__ = ['AgentLedgerProcessor', 'AgentProvenanceEvent', 'AuditLogger', 'BoundaryViolationError', 'Budget', 'CancellationToken', 'CausalContext', 'DEFAULT_SCUDERIA_URL', 'Divergence', 'DurableRunStore', 'EffectConflictError', 'EffectLedger', 'EffectRecord', 'EffectTransitionError', 'EventValidation', 'Evidence', 'EvidenceLedger', 'GitHubReconciler', 'HTTPIdempotencyReconciler', 'IdempotencyConflictError', 'IngestionClient', 'InsufficientFundsError', 'JCSError', 'JsonlSink', 'Ledger', 'OTelBridge', 'OperationalBoundary', 'PolicyBlockedError', 'PolicyDecision', 'PolicyEngine', 'PosteriorDataset', 'ReconcilerRegistry', 'ReconciliationResult', 'Redactor', 'ReplayReport', 'RunState', 'SigningUnavailableError', 'StaleLeaseError', 'StripeReconciler', 'ValidationResult', 'audit_tool', 'build_run_manifest', 'canonicalize_jcs', 'canonicalize_jcs_bytes', 'capabilities', 'compare_replay', 'disclose', 'evidence_slo', 'export_bundle', 'generate_keypair', 'grouped_scorecards', 'key_fingerprint', 'ledger', 'merkle_proof', 'merkle_root', 'observe_scuderia_indexability', 'register_builtin_reconcilers', 'replay_effects', 'require_supported', 'scorecard', 'sign_evidence', 'sign_manifest', 'simulate_policy', 'validate_evidence', 'verify_bundle', 'verify_chain', 'verify_disclosure', 'verify_evidence', 'verify_manifest', 'verify_merkle_proof']
+
+from .adapters.neuralese import NeuraleseAdapter, compare_functional
+__all__ += ['NeuraleseAdapter', 'compare_functional']
+
+from .guardrails import Guardrails, ToolRule
+__all__ += ['Guardrails', 'ToolRule']

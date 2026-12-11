@@ -162,3 +162,15 @@ export interface RuntimeAdapter { framework:string; runStore:DurableRunStore; ef
 export function frameworkAdapter(framework:string,runStore:DurableRunStore,effectLedger:EffectLedger):RuntimeAdapter{return{framework,runStore,effectLedger}}
 export const adapters={langgraph:frameworkAdapter.bind(null,"langgraph"),langchain:frameworkAdapter.bind(null,"langchain"),crewai:frameworkAdapter.bind(null,"crewai"),autogen:frameworkAdapter.bind(null,"autogen"),openaiAgents:frameworkAdapter.bind(null,"openai-agents"),llamaindex:frameworkAdapter.bind(null,"llamaindex"),semanticKernel:frameworkAdapter.bind(null,"semantic-kernel")};
 export function validEffectTransition(from:EffectStatus,to:EffectStatus){return transitions[from].includes(to)}
+
+/** Forward an already signed request to the authoritative gateway. Never retry automatically. */
+export async function executeSecureGateway(url: string, envelope: unknown, approval?: unknown, delegation?: unknown): Promise<unknown> {
+  const endpoint = new URL(url);
+  if (endpoint.username || endpoint.password || endpoint.search || endpoint.hash) throw new Error('Invalid gateway URL');
+  if (endpoint.protocol !== 'https:' && !(endpoint.protocol === 'http:' && ['localhost','127.0.0.1'].includes(endpoint.hostname))) throw new Error('HTTPS required');
+  const response = await fetch(new URL('/v1/execute', endpoint), {method:'POST', redirect:'error', headers:{'Content-Type':'application/json'}, body:JSON.stringify({envelope,approval,delegation}), signal:AbortSignal.timeout(15000)});
+  if (!response.ok) throw new Error('Gateway denied or outcome unknown; reconcile before retry');
+  const payload = await response.json();
+  if (!payload || typeof payload !== 'object' || !Object.hasOwn(payload, 'result')) throw new Error('Invalid gateway response; reconcile before retry');
+  return payload.result;
+}

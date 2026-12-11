@@ -1,0 +1,31 @@
+# Template: replace image with a trusted digest and gateway address with deployment configuration.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: governed-agent
+  namespace: agentledger-agents
+  labels:
+    role: untrusted-agent
+spec:
+  automountServiceAccountToken: false
+  enableServiceLinks: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: agent
+      image: example.invalid/agent:replace-me
+      env:
+        - name: AGENTLEDGER_GOVERNED_ONLY
+          value: '1'
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: [ALL]
+      resources:
+        limits:
+          cpu: '1'
+          memory: 512Mi

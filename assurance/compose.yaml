@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    networks: [backend]
+  gateway:
+    build:
+      context: ..
+      dockerfile: assurance/Dockerfile.gateway
+    networks: [backend, frontend]
+    volumes:
+      - ./config:/config:ro
+      - ./secrets:/secrets:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on: [db]
+  agent:
+    build:
+      context: ..
+      dockerfile: assurance/Dockerfile.agent
+    networks: [frontend]
+    volumes: [./config/ca.crt:/config/ca.crt:ro]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    profiles: [agent]
+networks:
+  backend: {internal: true}
+  frontend: {internal: true}
+secrets:
+  db_password:
+    file: ./secrets/db_password

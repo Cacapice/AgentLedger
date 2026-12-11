@@ -103,3 +103,24 @@ Commercial SaaS control-plane foundation: tenant billing and entitlement periods
 - Adapter certification and deterministic failure-injection utilities.
 - Framework-native LangGraph, OpenAI Agents SDK and CrewAI examples.
 - Production differentiation roadmap centered on portable evidence, reconciliation and evidence-aware operations.
+
+## Unreleased — experimental neuralese adapter
+
+- Add opaque payload commitments, policy-mediated structured tool execution, and functional replay comparison in Python.
+
+- Experimental Python trusted gateway guardrails: durable admission limits, scoped approvals and emergency stop.
+
+- Added experimental signed secure gateway with scoped delegation, transactional admission evidence and shadow policy.
+
+- Harden signed delegation and approval role separation; add gateway HTTP transport, TypeScript/MCP forwarding and reference network policy.
+
+- Added durable gateway issuer revocation, signed evidence snapshots, counterfactual replay and restricted namespace baseline.
+
+## Unreleased — consolidated gateway
+
+- Integrate resource reservations and business idempotency into signed admission.
+- Add bounded TLS transport, rejection evidence and Merkle checkpoint/disclosure support.
+
+- Added opt-in governed provider dispatch, transactional reference fencing and receipt reconciliation.
+
+- Add opt-in legacy execution rejection, destination classification policy, PostgreSQL fenced provider, receipt adapter and gateway client regression.
