@@ -14,7 +14,7 @@ jobs:
       AGENTLEDGER_TEST_SHARED_DSN: postgresql://postgres:test@localhost:5432/postgres
       PYTHONPATH: packages/python/src
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
